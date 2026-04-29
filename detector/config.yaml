@@ -1,0 +1,24 @@
+log_file: /var/log/nginx/hng-access.log
+audit_log_file: /app/audit.log
+
+sliding_window_seconds: 60
+baseline_window_minutes: 30
+baseline_recalculation_seconds: 60
+minimum_baseline_samples: 30
+
+z_score_threshold: 3.0
+baseline_multiplier: 5.0
+error_surge_multiplier: 3.0
+minimum_mean_floor: 0.2
+minimum_std_floor: 0.5
+
+unban_schedule_seconds:
+  - 600
+  - 1800
+  - 7200
+
+slack_webhook_url: "PASTE_YOUR_SLACK_WEBHOOK_HERE"
+
+dashboard:
+  host: "0.0.0.0"
+  port: 9000
